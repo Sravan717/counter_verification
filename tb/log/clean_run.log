@@ -1,0 +1,328 @@
+QuestaSim-64 qrun 2025.2 Utility 2025.05 May 31 2025
+Start time: 04:48:55 on Dec 22,2026
+qrun -batch -access=rw+/. -timescale 1ns/1ns -mfcu design.sv testbench.sv -voptargs="+acc=npr" -do "run.do" 
+** Note: (qrun-220) 'modelsim.ini' is used as the ini file.
+Creating library 'qrun.out/work'.
+QuestaSim-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+Start time: 04:48:55 on Dec 22,2026
+vlog -timescale 1ns/1ns -mfcu design.sv testbench.sv -work qrun.out/work -statslog qrun.out/stats_log -csession=incr 
+** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+-- Compiling module counter
+-- Compiling module tb_counter
+
+Top level modules:
+	tb_counter
+End time: 04:48:55 on Dec 22,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+QuestaSim-64 vopt 2025.2 Compiler 2025.05 May 31 2025
+** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+Start time: 04:48:55 on Dec 22,2026
+vopt -access=rw+/. -timescale 1ns/1ns -mfcu "+acc=npr" -findtoplevels qrun.out/work+2+ -work qrun.out/work -statslog qrun.out/stats_log -csession=incr -o qrun_opt -csessionid=3 
+** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+
+Top level modules:
+	tb_counter
+
+Analyzing design...
+-- Loading module tb_counter
+-- Loading module counter
+Optimizing 2 design-units (inlining 0/2 module instances):
+-- Optimizing module tb_counter(fast)
+-- Optimizing module counter(fast)
+Optimized design name is qrun_opt
+End time: 04:48:55 on Dec 22,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 1
+# ** Note: (vsim-220) 'modelsim.ini' is used as the ini file.
+# vsim -batch -lib qrun.out/work -do "run.do" -statslog qrun.out/stats_log qrun_opt -appendlog -l qrun.log 
+# Start time: 04:48:56 on Dec 22,2026
+# //  Questa Sim-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.tb_counter(fast)
+# Loading work.counter(fast)
+# 
+# do run.do
+# TEST PASSED! checks=793
+# functional coverage = 100.0%
+# reset while count!=0: 15
+# ctrl=100.0 cnt=100.0 din=100.0 wrap=100.0 cross=100.0
+# ** Note: $finish    : testbench.sv(175)
+#    Time: 7737 ns  Iteration: 0  Instance: /tb_counter
+# Break in Module tb_counter at testbench.sv line 175
+# Stopped at testbench.sv line 175
+# Coverage Report by instance with details
+# 
+# =================================================================================
+# === Instance: /tb_counter
+# === Design Unit: work.tb_counter
+# =================================================================================
+# 
+# Covergroup Coverage:
+#     Covergroups                      1        na        na   100.00%
+#         Coverpoints/Crosses          5        na        na        na
+#             Covergroup Bins         39        39         0   100.00%
+# ----------------------------------------------------------------------------------------------------------
+# Covergroup                                             Metric       Goal       Bins    Status               
+#                                                                                                          
+# ----------------------------------------------------------------------------------------------------------
+#  TYPE /tb_counter/cg                                  100.00%        100          -    Covered              
+#     covered/total bins:                                    39         39          -                      
+#     missing/total bins:                                     0         39          -                      
+#     % Hit:                                            100.00%        100          -                      
+#     Coverpoint cp_ctrl                                100.00%        100          -    Covered              
+#         covered/total bins:                                 8          8          -                      
+#         missing/total bins:                                 0          8          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint cp_cnt                                 100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint cp_din                                 100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint cp_wrap                                100.00%        100          -    Covered              
+#         covered/total bins:                                 1          1          -                      
+#         missing/total bins:                                 0          1          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Cross x_ctrl_cnt                                  100.00%        100          -    Covered              
+#         covered/total bins:                                24         24          -                      
+#         missing/total bins:                                 0         24          -                      
+#         % Hit:                                        100.00%        100          -                      
+#  Covergroup instance \/tb_counter/cg_i                100.00%        100          -    Covered              
+#     covered/total bins:                                    39         39          -                      
+#     missing/total bins:                                     0         39          -                      
+#     % Hit:                                            100.00%        100          -                      
+#     Coverpoint cp_ctrl                                100.00%        100          -    Covered              
+#         covered/total bins:                                 8          8          -                      
+#         missing/total bins:                                 0          8          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin auto[0]                                       112          1          -    Covered              
+#         bin auto[1]                                       427          1          -    Covered              
+#         bin auto[2]                                        36          1          -    Covered              
+#         bin auto[3]                                        54          1          -    Covered              
+#         bin auto[4]                                        31          1          -    Covered              
+#         bin auto[5]                                        44          1          -    Covered              
+#         bin auto[6]                                        19          1          -    Covered              
+#         bin auto[7]                                        31          1          -    Covered              
+#     Coverpoint cp_cnt                                 100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin zero                                          183          1          -    Covered              
+#         bin mid                                           542          1          -    Covered              
+#         bin max                                            29          1          -    Covered              
+#     Coverpoint cp_din                                 100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin zero                                            6          1          -    Covered              
+#         bin mid                                            74          1          -    Covered              
+#         bin max                                            10          1          -    Covered              
+#     Coverpoint cp_wrap                                100.00%        100          -    Covered              
+#         covered/total bins:                                 1          1          -                      
+#         missing/total bins:                                 0          1          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin hit                                            12          1          -    Covered              
+#     Cross x_ctrl_cnt                                  100.00%        100          -    Covered              
+#         covered/total bins:                                24         24          -                      
+#         missing/total bins:                                 0         24          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         Auto, Default and User Defined Bins:
+#             bin <auto[7],max>                               3          1          -    Covered              
+#             bin <auto[6],max>                               1          1          -    Covered              
+#             bin <auto[5],max>                               1          1          -    Covered              
+#             bin <auto[4],max>                               1          1          -    Covered              
+#             bin <auto[3],max>                               6          1          -    Covered              
+#             bin <auto[2],max>                               1          1          -    Covered              
+#             bin <auto[1],max>                              12          1          -    Covered              
+#             bin <auto[0],max>                               4          1          -    Covered              
+#             bin <auto[7],mid>                              14          1          -    Covered              
+#             bin <auto[6],mid>                               7          1          -    Covered              
+#             bin <auto[5],mid>                              29          1          -    Covered              
+#             bin <auto[4],mid>                              22          1          -    Covered              
+#             bin <auto[3],mid>                              24          1          -    Covered              
+#             bin <auto[2],mid>                              18          1          -    Covered              
+#             bin <auto[1],mid>                             345          1          -    Covered              
+#             bin <auto[0],mid>                              83          1          -    Covered              
+#             bin <auto[7],zero>                             14          1          -    Covered              
+#             bin <auto[6],zero>                             11          1          -    Covered              
+#             bin <auto[5],zero>                             14          1          -    Covered              
+#             bin <auto[4],zero>                              8          1          -    Covered              
+#             bin <auto[3],zero>                             24          1          -    Covered              
+#             bin <auto[2],zero>                             17          1          -    Covered              
+#             bin <auto[1],zero>                             70          1          -    Covered              
+#             bin <auto[0],zero>                             25          1          -    Covered              
+# 
+# COVERGROUP COVERAGE:
+# ----------------------------------------------------------------------------------------------------------
+# Covergroup                                             Metric       Goal       Bins    Status               
+#                                                                                                          
+# ----------------------------------------------------------------------------------------------------------
+#  TYPE /tb_counter/cg                                  100.00%        100          -    Covered              
+#     covered/total bins:                                    39         39          -                      
+#     missing/total bins:                                     0         39          -                      
+#     % Hit:                                            100.00%        100          -                      
+#     Coverpoint cp_ctrl                                100.00%        100          -    Covered              
+#         covered/total bins:                                 8          8          -                      
+#         missing/total bins:                                 0          8          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint cp_cnt                                 100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint cp_din                                 100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint cp_wrap                                100.00%        100          -    Covered              
+#         covered/total bins:                                 1          1          -                      
+#         missing/total bins:                                 0          1          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Cross x_ctrl_cnt                                  100.00%        100          -    Covered              
+#         covered/total bins:                                24         24          -                      
+#         missing/total bins:                                 0         24          -                      
+#         % Hit:                                        100.00%        100          -                      
+#  Covergroup instance \/tb_counter/cg_i                100.00%        100          -    Covered              
+#     covered/total bins:                                    39         39          -                      
+#     missing/total bins:                                     0         39          -                      
+#     % Hit:                                            100.00%        100          -                      
+#     Coverpoint cp_ctrl                                100.00%        100          -    Covered              
+#         covered/total bins:                                 8          8          -                      
+#         missing/total bins:                                 0          8          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin auto[0]                                       112          1          -    Covered              
+#         bin auto[1]                                       427          1          -    Covered              
+#         bin auto[2]                                        36          1          -    Covered              
+#         bin auto[3]                                        54          1          -    Covered              
+#         bin auto[4]                                        31          1          -    Covered              
+#         bin auto[5]                                        44          1          -    Covered              
+#         bin auto[6]                                        19          1          -    Covered              
+#         bin auto[7]                                        31          1          -    Covered              
+#     Coverpoint cp_cnt                                 100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin zero                                          183          1          -    Covered              
+#         bin mid                                           542          1          -    Covered              
+#         bin max                                            29          1          -    Covered              
+#     Coverpoint cp_din                                 100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin zero                                            6          1          -    Covered              
+#         bin mid                                            74          1          -    Covered              
+#         bin max                                            10          1          -    Covered              
+#     Coverpoint cp_wrap                                100.00%        100          -    Covered              
+#         covered/total bins:                                 1          1          -                      
+#         missing/total bins:                                 0          1          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin hit                                            12          1          -    Covered              
+#     Cross x_ctrl_cnt                                  100.00%        100          -    Covered              
+#         covered/total bins:                                24         24          -                      
+#         missing/total bins:                                 0         24          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         Auto, Default and User Defined Bins:
+#             bin <auto[7],max>                               3          1          -    Covered              
+#             bin <auto[6],max>                               1          1          -    Covered              
+#             bin <auto[5],max>                               1          1          -    Covered              
+#             bin <auto[4],max>                               1          1          -    Covered              
+#             bin <auto[3],max>                               6          1          -    Covered              
+#             bin <auto[2],max>                               1          1          -    Covered              
+#             bin <auto[1],max>                              12          1          -    Covered              
+#             bin <auto[0],max>                               4          1          -    Covered              
+#             bin <auto[7],mid>                              14          1          -    Covered              
+#             bin <auto[6],mid>                               7          1          -    Covered              
+#             bin <auto[5],mid>                              29          1          -    Covered              
+#             bin <auto[4],mid>                              22          1          -    Covered              
+#             bin <auto[3],mid>                              24          1          -    Covered              
+#             bin <auto[2],mid>                              18          1          -    Covered              
+#             bin <auto[1],mid>                             345          1          -    Covered              
+#             bin <auto[0],mid>                              83          1          -    Covered              
+#             bin <auto[7],zero>                             14          1          -    Covered              
+#             bin <auto[6],zero>                             11          1          -    Covered              
+#             bin <auto[5],zero>                             14          1          -    Covered              
+#             bin <auto[4],zero>                              8          1          -    Covered              
+#             bin <auto[3],zero>                             24          1          -    Covered              
+#             bin <auto[2],zero>                             17          1          -    Covered              
+#             bin <auto[1],zero>                             70          1          -    Covered              
+#             bin <auto[0],zero>                             25          1          -    Covered              
+# 
+# TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+# 
+# Total Coverage By Instance (filtered view): 100.00%
+# 
+# 
+# End time: 04:48:56 on Dec 22,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+End time: 04:48:56 on Dec 22,2026, Elapsed time: 0:00:01
+*** Summary *********************************************
+    qrun: Errors:   0, Warnings:   0
+    vlog: Errors:   0, Warnings:   0
+    vopt: Errors:   0, Warnings:   1
+    vsim: Errors:   0, Warnings:   0
+  Totals: Errors:   0, Warnings:   1
+Creating result.zip...
+  adding: work/ (stored 0%)
+  adding: .bash_logout (stored 0%)
+  adding: .bash_profile (deflated 20%)
+  adding: .bashrc (deflated 40%)
+  adding: qrun.log (deflated 91%)
+  adding: qrun.out/ (stored 0%)
+  adding: qrun.out/work/ (stored 0%)
+  adding: qrun.out/work/_lib1_0.qdb (deflated 99%)
+  adding: qrun.out/work/_lib1_0.qpg (stored 0%)
+  adding: qrun.out/work/_temp/ (stored 0%)
+  adding: qrun.out/work/_info (deflated 42%)
+  adding: qrun.out/work/_lib1_0.qtl (deflated 29%)
+  adding: qrun.out/work/_vmake (stored 0%)
+  adding: qrun.out/work/_tempmsg/ (stored 0%)
+  adding: qrun.out/work/qrun_opt/ (stored 0%)
+  adding: qrun.out/work/qrun_opt/_lib1_0.qdb (deflated 98%)
+  adding: qrun.out/work/qrun_opt/_lib2_0.qpg (stored 0%)
+  adding: qrun.out/work/qrun_opt/_lib1_0.qpg (stored 0%)
+  adding: qrun.out/work/qrun_opt/_lib4_0.qtl (deflated 76%)
+  adding: qrun.out/work/qrun_opt/_data/ (stored 0%)
+  adding: qrun.out/work/qrun_opt/_data/exemptRVxveo (deflated 37%)
+  adding: qrun.out/work/qrun_opt/_data/exemptTkrAgX (deflated 100%)
+  adding: qrun.out/work/qrun_opt/_data/exempttk4rrC (deflated 63%)
+  adding: qrun.out/work/qrun_opt/_lib3_0.qtl (deflated 37%)
+  adding: qrun.out/work/qrun_opt/_lib2_0.qtl (deflated 19%)
+  adding: qrun.out/work/qrun_opt/_lib4_0.qdb (deflated 97%)
+  adding: qrun.out/work/qrun_opt/_lib1_0.qtl (deflated 33%)
+  adding: qrun.out/work/qrun_opt/_lib4_0.qpg (deflated 89%)
+  adding: qrun.out/work/qrun_opt/_lib2_0.qdb (deflated 99%)
+  adding: qrun.out/work/qrun_opt/_lib3_0.qdb (deflated 99%)
+  adding: qrun.out/work/qrun_opt/_lib3_0.qpg (stored 0%)
+  adding: qrun.out/work/qrun_opt/_lib.qdb (deflated 97%)
+  adding: qrun.out/work/_lib.qdb (deflated 98%)
+  adding: qrun.out/snapshot (stored 0%)
+  adding: qrun.out/stats_log (deflated 58%)
+  adding: qrun.out/version (stored 0%)
+  adding: qrun.out/top_dus (stored 0%)
+  adding: qrun.out/sessions/ (stored 0%)
+  adding: qrun.out/sessions/work$3153097979-84595611 (deflated 59%)
+  adding: qrun.out/history.cnt (stored 0%)
+  adding: qrun.out/history (deflated 15%)
+  adding: dump.vcd (deflated 80%)
+  adding: run.sh (deflated 44%)
+  adding: design.sv (deflated 51%)
+  adding: quartus (stored 0%)
+  adding: testbench.sv (deflated 64%)
+  adding: run.do (deflated 2%)
+  adding: ACCELLERA_OVL_VHDL_LIB/ (stored 0%)
+  adding: modelsim.ini (deflated 20%)
+[2026-12-22 09:48:57 UTC] Waiting for download...
+Done
