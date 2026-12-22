@@ -48,5 +48,3 @@ EDA Playground, Siemens Questa 2025.2, `rtl/counter.sv` as design and `tb/tb_cou
 - Reset is asserted at time 0, so `checks` may vary by +/-1 across simulators; pass/fail is unaffected.
 - Fixed 4-bit; not parameterized.
 
-## Next
-Synchronous FIFO.
