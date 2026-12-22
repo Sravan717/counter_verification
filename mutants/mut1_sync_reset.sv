@@ -1,6 +1,6 @@
 // MUTANT 1: synchronous reset instead of async (spec: rst_n async active-low)
 // Expected: caught by the directed mid-cycle reset
-
+`timescale 1ns / 1ps
 module counter(input logic clk, input logic rst_n,clear,load,enable,input logic [3:0] din, output logic [3:0] count);
   always_ff@(posedge clk  ) begin
     if(!rst_n)
